@@ -1,0 +1,71 @@
+import { apiSlice } from "./apiSlice";
+
+export const bookingsApi = apiSlice.injectEndpoints({
+  endpoints: (builder) => ({
+    // Admin
+    getAllBookings: builder.query({
+      query: () => "/api/bookings-request",
+      providesTags: ["Booking"],
+    }),
+    getConfirmedBookings: builder.query({
+      query: () => "/api/bookings/confirmed",
+      providesTags: ["Booking"],
+    }),
+    // Member (scoped to the caller via the session cookie)
+    getMemberApproved: builder.query({
+      query: () => "/api/bookings/member-approved",
+      providesTags: ["Booking"],
+    }),
+    getMemberConfirmed: builder.query({
+      query: () => "/api/bookings/member-confirmed",
+      providesTags: ["Booking"],
+    }),
+    getMemberPayments: builder.query({
+      query: () => "/api/bookings/payments",
+      providesTags: ["Booking"],
+    }),
+    getApprovedBookingById: builder.query({
+      query: (id) => `/api/bookings/approved/${id}`,
+      providesTags: ["Booking"],
+    }),
+    // Shared
+    getBookings: builder.query({
+      query: () => "/api/bookings",
+      providesTags: ["Booking"],
+    }),
+    addBooking: builder.mutation({
+      query: (body) => ({ url: "/api/bookings", method: "POST", body }),
+      invalidatesTags: ["Booking"],
+    }),
+    deleteBooking: builder.mutation({
+      query: (id) => ({ url: `/api/bookings/${id}`, method: "DELETE" }),
+      invalidatesTags: ["Booking"],
+    }),
+    approveBooking: builder.mutation({
+      query: ({ id, email }) => ({
+        url: `/api/bookings/approve/${id}`,
+        method: "PATCH",
+        body: { email },
+      }),
+      invalidatesTags: ["Booking", "User"],
+    }),
+    rejectBooking: builder.mutation({
+      query: (id) => ({ url: `/api/bookings/reject/${id}`, method: "PATCH" }),
+      invalidatesTags: ["Booking"],
+    }),
+  }),
+});
+
+export const {
+  useGetAllBookingsQuery,
+  useGetConfirmedBookingsQuery,
+  useGetMemberApprovedQuery,
+  useGetMemberConfirmedQuery,
+  useGetMemberPaymentsQuery,
+  useGetApprovedBookingByIdQuery,
+  useGetBookingsQuery,
+  useAddBookingMutation,
+  useDeleteBookingMutation,
+  useApproveBookingMutation,
+  useRejectBookingMutation,
+} = bookingsApi;
