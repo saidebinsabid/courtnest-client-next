@@ -26,7 +26,10 @@ export const bookingsApi = apiSlice.injectEndpoints({
     }),
     getApprovedBookingById: builder.query({
       query: (id) => `/api/bookings/approved/${id}`,
-      providesTags: ["Booking"],
+      // Intentionally not tagged "Booking": this single-record query is only
+      // used on the payment page and is fetched once on mount. If it shared the
+      // "Booking" tag, recordPayment's invalidation would refetch it right after
+      // the booking flips approved -> confirmed, producing a harmless 404.
     }),
     // Shared
     getBookings: builder.query({
