@@ -1,0 +1,15 @@
+# ═══════════════════════════════════════════════════════════════════════════
+#  CourtNest Client — Netlify Deployment Configuration
+#  Next.js 16 App Router + @netlify/plugin-nextjs
+# ═══════════════════════════════════════════════════════════════════════════
+
+[build]
+  command   = "npm run build"
+  publish   = ".next"
+
+[build.environment]
+  NODE_VERSION              = "20"
+  NEXT_TELEMETRY_DISABLED   = "1"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
